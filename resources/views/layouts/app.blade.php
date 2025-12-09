@@ -39,13 +39,16 @@
     <div class="max-w-[1200px] mx-auto flex items-center justify-between py-4 px-5">
 
       <!-- Logo -->
-      <a href="{{ url('/') }}" class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-sky-600 to-teal-400 flex items-center justify-center text-white font-extrabold">B</div>
+      <a href="{{ route('admin.login') }}" class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-sky-600 to-teal-400 flex items-center justify-center text-white font-extrabold">
+          B
+        </div>
         <div>
           <div class="font-semibold text-sm">BARAYA TECHNOLOGY</div>
           <div class="text-xs text-gray-500">Website • Mobile Apps • System Integration</div>
         </div>
       </a>
+
 
       <!-- MENU + BUTTON (ditempatkan sejajar & berdekatan) -->
       <div class="hidden md:flex items-center gap-8">
@@ -104,27 +107,13 @@
       <!-- Social Icons -->
       <!-- Social Icons -->
       <div class="flex items-center gap-4">
-
-        <!-- Facebook -->
-        <a href="#" class="w-10 h-10 flex items-center justify-center border border-teal-500 text-teal-400 rounded-full hover:bg-teal-400 hover:text-black transition">
-          <i class="fa-brands fa-facebook-f text-lg"></i>
+        @foreach ($socials as $s)
+        <a href="{{ $s->url }}"
+          class="w-10 h-10 flex items-center justify-center border border-teal-500 text-teal-400
+                rounded-full hover:bg-teal-400 hover:text-black transition">
+          <i class="{{ $s->icon_class }} text-lg"></i>
         </a>
-
-        <!-- Instagram -->
-        <a href="#" class="w-10 h-10 flex items-center justify-center border border-teal-500 text-teal-400 rounded-full hover:bg-teal-400 hover:text-black transition">
-          <i class="fa-brands fa-instagram text-lg"></i>
-        </a>
-
-        <!-- Twitter / X -->
-        <a href="#" class="w-10 h-10 flex items-center justify-center border border-teal-500 text-teal-400 rounded-full hover:bg-teal-400 hover:text-black transition">
-          <i class="fa-brands fa-x-twitter text-lg"></i>
-        </a>
-
-        <!-- WhatsApp -->
-        <a href="#" class="w-10 h-10 flex items-center justify-center border border-teal-500 text-teal-400 rounded-full hover:bg-teal-400 hover:text-black transition">
-          <i class="fa-brands fa-whatsapp text-xl"></i>
-        </a>
-
+        @endforeach
       </div>
 
     </div>

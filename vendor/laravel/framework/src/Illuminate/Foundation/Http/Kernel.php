@@ -70,7 +70,9 @@ class Kernel implements KernelContract
      *
      * @deprecated
      */
-    protected $routeMiddleware = [];
+    protected $routeMiddleware = [
+        'admin' => \App\Http\Middleware\AdminOnly::class,
+    ];
 
     /**
      * The application's middleware aliases.
